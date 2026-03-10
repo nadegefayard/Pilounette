@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pilounette N°9 — La Maison de Pilou</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDF6F0;
+    --coral: #F4A46A;
+    --coral-light: #FAD4B4;
+    --navy: #2C3E6B;
+    --navy-light: #4A5FA0;
+    --peach-bubble: #FAE8DC;
+    --star-color: #F4A46A;
+    --text-dark: #3a3a3a;
+    --page-bg: #f0ebe4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--page-bg);
+    font-family: 'Nunito', sans-serif;
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* ---- TOP NAV ---- */
+  .top-nav {
+    background: var(--navy);
+    padding: 12px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(44,62,107,0.18);
+  }
+  .top-nav .brand {
+    display: flex; align-items: center; gap: 10px;
+    color: white; font-family: 'Caveat', cursive; font-size: 1.3rem;
+  }
+  .top-nav .brand span { font-weight: 700; color: var(--coral-light); }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-links a {
+    color: white; text-decoration: none; font-size: 0.78rem;
+    font-weight: 600; padding: 5px 12px; border-radius: 20px;
+    background: rgba(255,255,255,0.1); transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { background: var(--coral); }
+
+  /* ---- PAGE WRAPPER ---- */
+  .page-wrapper {
+    max-width: 780px;
+    margin: 36px auto 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* ---- PILOU PAGE ---- */
+  .pilou-page {
+    background: var(--cream);
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+    margin-bottom: 8px;
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  /* Star border top & bottom */
+  .star-border {
+    width: 100%;
+    background: var(--cream);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--star-color);
+    letter-spacing: 4px;
+  }
+  .star-border.top { border-bottom: 1px solid var(--coral-light); }
+  .star-border.bottom { border-top: 1px solid var(--coral-light); }
+  .star-border .house-icon { font-size: 1.1rem; }
+
+  .page-content {
+    padding: 28px 44px 20px;
+    position: relative;
+  }
+
+  /* Page number badge */
+  .page-num {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+    width: 32px; height: 32px;
+    background: var(--coral);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 800; font-size: 0.85rem;
+  }
+
+  /* ---- COVER PAGE ---- */
+  .cover-title-num {
+    font-family: 'Nunito', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+  .cover-subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    color: var(--coral);
+    margin-top: 2px;
+    margin-bottom: 20px;
+  }
+  .cover-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .cover-left { flex: 1; }
+  .cover-right { width: 160px; flex-shrink: 0; }
+  .bubble {
+    background: var(--peach-bubble);
+    border-radius: 50% 50% 50% 10px / 50% 50% 40% 10px;
+    padding: 16px 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--coral);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .qr-block {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--coral);
+    font-weight: 700;
+  }
+  .qr-box {
+    width: 80px; height: 80px;
+    border: 3px solid var(--coral);
+    border-radius: 8px;
+    margin: 6px auto;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+  }
+
+  .summary-title {
+    font-family: 'Caveat', cursive;
+    font-size: 1.8rem;
+    color: var(--navy-light);
+    margin: 22px 0 8px;
+    border-bottom: 1px solid var(--coral-light);
+    padding-bottom: 6px;
+  }
+  .summary-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    margin: 10px 0;
+  }
+  .summary-icon {
+    width: 36px; height: 36px;
+    background: var(--coral);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+    color: white;
+  }
+  .summary-text { flex: 1; }
+  .summary-text strong {
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    color: var(--navy);
+    display: block;
+  }
+  .summary-text ul { padding-left: 16px; margin-top: 2px; }
+  .summary-text ul li {
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  /* ---- SECTION PAGES ---- */
+  .section-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--navy);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .section-handwriting {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: var(--navy-light);
+    margin: 4px 0 16px;
+  }
+  .section-body {
+    font-size: 0.93rem;
+    line-height: 1.7;
+    color: var(--text-dark);
+    text-align: justify;
+  }
+  .section-body p { margin-bottom: 10px; }
+  .highlight-box {
+    background: var(--coral);
+    color: white;
+    border-radius: 20px;
+    padding: 4px 14px;
+    display: inline-block;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin: 8px 0;
+  }
+  .coral-text { color: var(--coral); font-weight: 700; }
+  .navy-text { color: var(--navy); font-weight: 700; }
+
+  /* Steps */
+  .steps { margin: 14px 0; }
+  .step {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin-bottom: 8px;
+    background: #fdf0e8;
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .step-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--coral); color: white;
+    font-weight: 800; font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-text { font-size: 0.88rem; line-height: 1.5; }
+
+  /* Ouvertures cards */
+  .ouvertures-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;
+    margin-top: 16px;
+  }
+  .creche-card {
+    background: var(--peach-bubble);
+    border-radius: 14px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .creche-card .creche-name {
+    font-weight: 800; color: var(--navy); font-size: 0.9rem; margin-bottom: 4px;
+  }
+  .creche-card .creche-date {
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem; color: var(--coral); font-weight: 700;
+  }
+  .photo-placeholder {
+    width: 100%; height: 90px;
+    background: #ede0d8;
+    border-radius: 10px;
+    margin-top: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; color: #999; font-style: italic;
+    border: 2px dashed var(--coral-light);
+  }
+
+  /* Focus collaboratrice */
+  .focus-layout { display: flex; gap: 24px; align-items: flex-start; }
+  .focus-photo {
+    width: 130px; flex-shrink: 0;
+    height: 170px;
+    background: #ede0d8;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; color: #999; font-style: italic; text-align: center;
+    border: 2px dashed var(--coral-light);
+    padding: 8px;
+  }
+  .parcours-steps { margin-top: 14px; }
+  .parcours-step {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 8px;
+  }
+  .parcours-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--coral); flex-shrink: 0;
+  }
+  .parcours-line-wrap {
+    display: flex; flex-direction: column;
+  }
+  .video-placeholder {
+    width: 100%; height: 80px;
+    background: #2C3E6B11;
+    border-radius: 12px;
+    border: 2px dashed var(--navy-light);
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px;
+    font-size: 0.8rem; color: var(--navy-light); font-style: italic;
+    margin-top: 14px;
+  }
+
+  /* Challenge podium */
+  .podium {
+    display: flex; align-items: flex-end; justify-content: center;
+    gap: 12px; margin: 20px 0 10px;
+  }
+  .podium-item { text-align: center; }
+  .podium-bar {
+    width: 90px;
+    border-radius: 8px 8px 0 0;
+    background: var(--peach-bubble);
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 6px;
+    position: relative;
+  }
+  .podium-bar.first { height: 120px; background: var(--coral-light); }
+  .podium-bar.second { height: 90px; }
+  .podium-bar.third { height: 70px; }
+  .podium-label {
+    font-weight: 800; color: var(--navy); font-size: 0.82rem;
+    margin-top: 6px;
+  }
+  .podium-pct {
+    font-family: 'Caveat', cursive;
+    color: var(--coral); font-size: 1rem; font-weight: 700;
+  }
+  .crown { font-size: 1.4rem; position: absolute; top: -22px; left: 50%; transform: translateX(-50%); }
+  .pilou-mascot { font-size: 1.8rem; }
+
+  /* Et Toque */
+  .toque-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .toque-feature {
+    background: var(--peach-bubble);
+    border-radius: 12px; padding: 12px 14px;
+  }
+  .toque-feature .feat-title {
+    font-weight: 800; color: var(--navy); font-size: 0.88rem; margin-bottom: 4px;
+  }
+  .toque-feature p { font-size: 0.82rem; color: var(--text-dark); }
+  .video-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+
+  /* Partenariats */
+  .partner-section { margin-bottom: 20px; }
+  .partner-logo-row {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 10px;
+  }
+  .partner-badge {
+    background: var(--navy); color: white;
+    font-weight: 800; font-size: 0.85rem;
+    padding: 6px 16px; border-radius: 20px;
+    letter-spacing: 1px;
+  }
+  .photo-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .photo-item {
+    border-radius: 12px; overflow: hidden;
+  }
+  .photo-item img {
+    width: 100%; height: 180px; object-fit: cover; display: block;
+    border-radius: 12px;
+  }
+
+  /* Bon coin */
+  .boncoin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .boncoin-item {
+    border: 2px dashed var(--coral-light); border-radius: 10px;
+    height: 80px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; color: #bbb; font-style: italic; text-align: center; padding: 8px;
+  }
+
+  /* Prochaine */
+  .prochaine-content {
+    text-align: center;
+    padding: 30px 0 20px;
+  }
+  .prochaine-big {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 3rem;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1.1;
+  }
+  .prochaine-script {
+    font-family: 'Caveat', cursive;
+    font-size: 2rem;
+    color: var(--navy-light);
+    margin-top: 8px;
+  }
+  .mascot-big { font-size: 5rem; margin-top: 20px; display: block; }
+
+  /* Bullet list */
+  .pilou-list { padding-left: 20px; margin: 10px 0; }
+  .pilou-list li {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+  }
+  .pilou-list li::marker { color: var(--coral); }
+
+  /* Divider */
+  .divider {
+    width: 100%; height: 1px;
+    background: var(--coral-light);
+    margin: 16px 0;
+  }
+
+  /* Footer */
+  .site-footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.78rem;
+    padding: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .page-content { padding: 20px 20px 20px; }
+    .ouvertures-grid { grid-template-columns: 1fr; }
+    .toque-grid { grid-template-columns: 1fr; }
+    .video-row { grid-template-columns: 1fr; }
+    .photo-2col { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .cover-layout { flex-direction: column; }
+    .cover-right { width: 100%; display: flex; gap: 20px; }
+    .focus-layout { flex-direction: column; }
+    .podium-bar { width: 70px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="top-nav">
+  <div class="brand">🏡 <span>La Maison de Pilou</span> — Pilounette N°9</div>
+  <div class="nav-links">
+    <a href="#rh">RH</a>
+    <a href="#ouvertures">Ouvertures</a>
+    <a href="#focus">Focus</a>
+    <a href="#challenge">Challenge</a>
+    <a href="#ettoque">Et Toque</a>
+    <a href="#partenariats">Partenariats</a>
+    <a href="#boncoin">Bon Coin</a>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+
+  <!-- ===== PAGE 1 : COUVERTURE ===== -->
+  <div class="pilou-page" id="cover">
+    <div class="star-border top">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span class="house-icon">🏡</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-content">
+      <div class="cover-layout">
+        <div class="cover-left">
+          <div class="cover-title-num">PILOUNETTE N°9</div>
+          <div class="cover-subtitle">La Maison de Pilou</div>
+          <div class="summary-title">En résumé dans cette pilounette</div>
+          <div class="summary-item">
+            <div class="summary-icon">🎯</div>
+            <div class="summary-text">
+              <strong>L'actualité RH</strong>
+              <ul><li>VAE & IEPE avec Bleu Éducation</li></ul>
+            </div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-icon">🏡</div>
+            <div class="summary-text">
+              <strong>Ouvertures</strong>
+              <ul><li>Gleizé Sud, Gleizé Nord, Collonges</li></ul>
+            </div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-icon">🌟</div>
+            <div class="summary-text">
+              <strong>Focus collaboratrice</strong>
+              <ul><li>Portrait de Pétra Al Khoury</li></ul>
+            </div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-icon">🏆</div>
+            <div class="summary-text">
+              <strong>Challenge inter-crèches</strong>
+              <ul><li>Résultats du challenge !</li></ul>
+            </div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-icon">🍳</div>
+            <div class="summary-text">
+              <strong>Et Toque</strong>
+              <ul><li>Notre cuisine centrale bio</li></ul>
+            </div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-icon">🤝</div>
+            <div class="summary-text">
+              <strong>Partenariats</strong>
+              <ul><li>Oyonnax Rugby & Smoby</li></ul>
+            </div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-icon">🛒</div>
+            <div class="summary-text">
+              <strong>Le Bon Coin</strong>
+              <ul><li>Objets à céder entre crèches</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="cover-right">
+          <div class="bubble">
+            🐣 La Maison de Pilou vous souhaite un beau printemps !
+          </div>
+          <div class="qr-block">
+            <div class="qr-box">📱</div>
+            Scan ici pour accéder à tous nos réseaux !
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="star-border bottom">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-num">1</div>
+  </div>
+
+  <!-- ===== PAGE 2 : ACTUALITÉS RH ===== -->
+  <div class="pilou-page" id="rh">
+    <div class="star-border top">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span class="house-icon">🏡</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-content">
+      <div class="section-title">ACTUALITÉS</div>
+      <div class="section-handwriting">La VAE avec Bleu Éducation</div>
+      <div class="section-body">
+        <p class="coral-text" style="text-align:center; font-size:0.95rem;">
+          🎓 Valorisez votre expérience avec la VAE
+        </p>
+        <p>Vous avez été nombreuses à manifester votre intérêt pour le titre d'<strong>Intervenant Éducatif en Petite Enfance (IEPE)</strong> suite à notre dernière Pilounette. Ce diplôme de niveau 4 vous permet de valider vos compétences et de <strong>gagner en autonomie</strong> dans votre structure.</p>
+
+        <div class="highlight-box">🏅 Pour bénéficier de vos -10% avec Bleu Éducation, suivez ces 2 étapes :</div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text">Prenez rendez-vous <strong>uniquement via le lien dédié</strong> : <span class="coral-text">hubs.ly/Q035-JZ_0</span></div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text">Précisez dès votre 1er rendez-vous que vous faites partie de <strong>La Maison de Pilou</strong>.</div>
+          </div>
+        </div>
+
+        <p>C'est la <strong>seule manière</strong> pour l'organisme de vous identifier et d'appliquer automatiquement le tarif préférentiel réservé à nos équipes.</p>
+        <p style="text-align:center; margin-top:12px;">
+          <em class="coral-text">C'est une belle occasion de mettre en lumière votre parcours et d'ajouter une nouvelle corde à votre arc ! 🌟</em>
+        </p>
+      </div>
+    </div>
+    <div class="star-border bottom">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-num">2</div>
+  </div>
+
+  <!-- ===== PAGE 3 : OUVERTURES ===== -->
+  <div class="pilou-page" id="ouvertures">
+    <div class="star-border top">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span class="house-icon">🏡</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-content">
+      <div class="section-title">OUVERTURES</div>
+      <div class="section-handwriting">La Maison de Pilou grandit encore !</div>
+      <div class="section-body">
+        <p class="coral-text" style="text-align:center; font-size:0.95rem; font-weight:800;">
+          🎉 Nous sommes ravis de vous annoncer l'ouverture de nouvelles crèches !
+        </p>
+        <p>De nouvelles aventures nous attendent avec l'ouverture de <strong>3 nouveaux établissements</strong> dans les prochains mois. Chaque ouverture représente une nouvelle opportunité d'accueillir des familles et d'agrandir notre belle communauté Pilou !</p>
+      </div>
+      <div class="ouvertures-grid">
+        <div class="creche-card">
+          <div class="creche-name">🏡 Gleizé Sud</div>
+          <div class="creche-date">Avril 2026</div>
+          <div style="font-size:0.75rem; color:var(--coral); font-weight:700; margin-top:4px;">C'est imminent !</div>
+          <div class="photo-placeholder">📷 Photo à venir</div>
+        </div>
+        <div class="creche-card">
+          <div class="creche-name">🏡 Gleizé Nord</div>
+          <div class="creche-date">Septembre 2026</div>
+          <div class="photo-placeholder">📷 Photo à venir</div>
+        </div>
+        <div class="creche-card">
+          <div class="creche-name">🏡 Collonges-au-Mont-d'Or</div>
+          <div class="creche-date">Septembre 2026</div>
+          <div class="photo-placeholder">📷 Photo à venir</div>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top:16px; font-size:0.85rem;">
+        <em class="coral-text">Plus d'informations à venir très prochainement. Stay tuned ! 🌸</em>
+      </p>
+    </div>
+    <div class="star-border bottom">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-num">3</div>
+  </div>
+
+  <!-- ===== PAGE 4 : FOCUS COLLABORATRICE ===== -->
+  <div class="pilou-page" id="focus">
+    <div class="star-border top">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span class="house-icon">🏡</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-content">
+      <div class="section-title">FOCUS COLLABORATRICE</div>
+      <div class="section-handwriting">Portrait : Pétra Al Khoury</div>
+      <div class="focus-layout">
+        <div class="focus-photo">📷<br>Photo de Pétra<br>à venir</div>
+        <div style="flex:1;">
+          <div class="section-body">
+            <p>Pétra a rejoint <strong>La Maison de Pilou</strong> en tant que <strong>CAP AEPE</strong>. Passionnée par la petite enfance dès le premier jour, elle s'est rapidement distinguée par son investissement sans faille et sa soif d'apprendre.</p>
+            <div class="parcours-steps">
+              <div class="parcours-step">
+                <div class="parcours-dot"></div>
+                <div><strong class="navy-text">Arrivée en tant que CAP AEPE</strong><br><span style="font-size:0.82rem;">Première immersion dans le monde Pilou</span></div>
+              </div>
+              <div class="parcours-step">
+                <div class="parcours-dot"></div>
+                <div><strong class="navy-text">VAE EJE réussie 🎓</strong><br><span style="font-size:0.82rem;">Diplôme d'Éducatrice de Jeunes Enfants obtenu avec succès</span></div>
+              </div>
+              <div class="parcours-step">
+                <div class="parcours-dot"></div>
+                <div><strong class="navy-text">Promue Référente Technique</strong><br><span style="font-size:0.82rem;">Micro-crèche de Villeurbanne Flachet</span></div>
+              </div>
+              <div class="parcours-step">
+                <div class="parcours-dot"></div>
+                <div><strong class="navy-text">Élue au CSE 🗳️</strong><br><span style="font-size:0.82rem;">CSE de La Maison de Pilou Rhône</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top:14px; font-size:0.88rem;" class="coral-text">
+        <strong>Un beau parcours dont toute l'équipe Pilou est fière ! 💛</strong>
+      </p>
+      <div class="video-placeholder">
+        ▶️ &nbsp; Vidéo interview — à venir
+      </div>
+    </div>
+    <div class="star-border bottom">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-num">4</div>
+  </div>
+
+  <!-- ===== PAGE 5 : CHALLENGE ===== -->
+  <div class="pilou-page" id="challenge">
+    <div class="star-border top">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span class="house-icon">🏡</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-content">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between;">
+        <div>
+          <div class="section-title">CHALLENGE<br>INTER-CRÈCHES</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-family:'Caveat', cursive; font-size:1.8rem; color:var(--navy-light);">Résultat 👑</div>
+        </div>
+      </div>
+
+      <!-- Podium -->
+      <div class="podium">
+        <div class="podium-item">
+          <div class="podium-pct">27.8%</div>
+          <div class="podium-bar second" style="height:90px;">
+            <div class="pilou-mascot">🐣</div>
+          </div>
+          <div class="podium-label">Flachet</div>
+        </div>
+        <div class="podium-item">
+          <div class="podium-pct">28.5%</div>
+          <div class="podium-bar first" style="position:relative;">
+            <div class="crown">👑</div>
+            <div class="pilou-mascot">🐣</div>
+          </div>
+          <div class="podium-label" style="color:var(--coral);">Attignat 🏆</div>
+        </div>
+        <div class="podium-item">
+          <div class="podium-pct">14.7%</div>
+          <div class="podium-bar third">
+            <div class="pilou-mascot">🐣</div>
+          </div>
+          <div class="podium-label">Dortan</div>
+        </div>
+      </div>
+
+      <div class="section-body" style="text-align:center;">
+        <p><strong class="coral-text">🎉 Félicitations à nos Pilounettes d'Attignat pour votre investissement !</strong></p>
+        <p>Avec <strong>28,5% des votes</strong>, suivies de Flachet avec 27,8%, puis Dortan avec 14,7%, Mionnay 13,9%, Oyonnax 12,1%.</p>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section-body" style="text-align:center;">
+        <p class="navy-text">Le prochain challenge sera annoncé en <strong>mai 2026</strong> — restez connectées ! 🌸</p>
+      </div>
+
+    </div>
+    <div class="star-border bottom">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-num">5</div>
+  </div>
+
+  <!-- ===== PAGE 6 : ET TOQUE ===== -->
+  <div class="pilou-page" id="ettoque">
+    <div class="star-border top">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span class="house-icon">🏡</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-content">
+      <div class="section-title">ET TOQUE 🍳</div>
+      <div class="section-handwriting">Notre cuisine centrale bio</div>
+      <div class="section-body">
+        <p>Vous l'avez peut-être remarqué… La Maison de Pilou a sa <strong>propre cuisine centrale</strong> ! <strong class="coral-text">Et Toque</strong>, c'est des repas <strong>100% bio</strong>, préparés avec amour, à base de produits locaux en circuits courts (moins de 100 km), livrés chaque jour dans le <strong>Rhône et l'Ain</strong>.</p>
+        <p>Des menus élaborés par des cuisiniers passionnés et validés par une diététicienne, pour les enfants de <strong>0 à 6 ans</strong>.</p>
+      </div>
+      <div class="toque-grid">
+        <div class="toque-feature">
+          <div class="feat-title">🌱 100% Biologique</div>
+          <p>Aucun pesticide, aucun OGM. Que du naturel pour les petits estomacs !</p>
+        </div>
+        <div class="toque-feature">
+          <div class="feat-title">🚜 Circuits Courts</div>
+          <p>Producteurs locaux dans un rayon de 100 km, fraîcheur garantie.</p>
+        </div>
+        <div class="toque-feature">
+          <div class="feat-title">👨‍🍳 Fait Maison</div>
+          <p>Chaque plat préparé le jour même par nos cuisiniers passionnés.</p>
+        </div>
+        <div class="toque-feature">
+          <div class="feat-title">♻️ Éco-responsable</div>
+          <p>Emballages recyclables et démarche zéro déchet pour la planète.</p>
+        </div>
+      </div>
+      <div class="video-row">
+        <div class="video-placeholder">▶️ Avant-après travaux — à venir</div>
+        <div class="video-placeholder">▶️ Dans les coulisses + équipe — à venir</div>
+      </div>
+      <p style="text-align:center; margin-top:12px; font-size:0.82rem;">
+        👉 <a href="https://et-toque.com" target="_blank" class="coral-text" style="text-decoration:underline;">et-toque.com</a> &nbsp;|&nbsp;
+        <a href="https://www.instagram.com/ettoque_/" target="_blank" class="coral-text" style="text-decoration:underline;">@ettoque_ sur Instagram</a>
+      </p>
+    </div>
+    <div class="star-border bottom">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-num">6</div>
+  </div>
+
+  <!-- ===== PAGE 7 : PARTENARIATS ===== -->
+  <div class="pilou-page" id="partenariats">
+    <div class="star-border top">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span class="house-icon">🏡</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-content">
+      <div class="section-title">PARTENARIATS</div>
+      <div class="section-handwriting">Oyonnax Rugby & Smoby</div>
+
+      <!-- Oyonnax Rugby -->
+      <div class="partner-section">
+        <div class="partner-logo-row">
+          <div class="partner-badge">🏉 OYONNAX RUGBY</div>
+        </div>
+        <div class="section-body">
+          <p>On sait que vous vous posez des questions sur notre partenariat avec <strong>Oyonnax Rugby</strong> — alors on vous dit tout !</p>
+          <p><strong class="coral-text">Oyonnax Rugby</strong> (SASP) est le club professionnel de rugby à XV d'Oyonnax, évoluant en <strong>Pro D2</strong>. Club ancré dans notre territoire, il rassemble chaque week-end des milliers de supporters passionnés.</p>
+          <p>La Maison de Pilou est <strong>partenaire officiel du club</strong> pour la saison 2025/2026, dans le cadre d'un <strong>partenariat billetterie premium</strong>. Un beau partenariat local qui nous tient à cœur et qui renforce notre ancrage dans l'Ain ! 💪</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Smoby -->
+      <div class="partner-section">
+        <div class="partner-logo-row">
+          <div class="partner-badge">🧸 SMOBY</div>
+        </div>
+        <div class="section-body">
+          <p>Cette semaine, nous sommes allées chez <strong>Smoby</strong> pour préparer une <strong>belle collaboration à venir</strong> ! On vous garde encore beaucoup de surprises… <em class="coral-text">Stay tuned ! ✨</em></p>
+        </div>
+        <div class="photo-2col">
+          <div class="photo-item">
+            <img src="data:image/jpeg;base64,/9j/placeholder" alt="Visite Smoby" onerror="this.parentElement.innerHTML='<div style=\'height:180px;background:#ede0d8;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:#aaa;\'>📷 Photo Smoby</div>'"/>
+          </div>
+          <div class="photo-item" style="height:180px;background:#ede0d8;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:#aaa;">
+            📷 Photo showroom Smoby
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="star-border bottom">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-num">7</div>
+  </div>
+
+  <!-- ===== PAGE 8 : BON COIN ===== -->
+  <div class="pilou-page" id="boncoin">
+    <div class="star-border top">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span class="house-icon">🏡</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-content">
+      <div class="section-title">LE BON COIN</div>
+      <div class="section-handwriting">Des objets à céder entre crèches</div>
+      <div class="section-body">
+        <p>Veuillez trouver des <strong>meubles & objets</strong> provenant d'autres crèches et devenus inutiles à vos collègues :</p>
+      </div>
+      <div class="boncoin-grid">
+        <div class="boncoin-item">📷 Photo à venir</div>
+        <div class="boncoin-item">📷 Photo à venir</div>
+        <div class="boncoin-item">📷 Photo à venir</div>
+        <div class="boncoin-item">📷 Photo à venir</div>
+        <div class="boncoin-item">📷 Photo à venir</div>
+        <div class="boncoin-item">📷 Photo à venir</div>
+      </div>
+      <div class="divider"></div>
+      <p class="section-body" style="text-align:center;">
+        Si vous êtes intéressé(e)s ou souhaitez vous séparer d'objets de votre crèche, contactez :<br>
+        <strong class="coral-text">nadege@lamaisondepilou.fr</strong>
+      </p>
+    </div>
+    <div class="star-border bottom">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-num">8</div>
+  </div>
+
+  <!-- ===== PAGE 9 : PROCHAINE ===== -->
+  <div class="pilou-page">
+    <div class="star-border top">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span class="house-icon">🏡</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-content">
+      <div class="prochaine-content">
+        <div class="prochaine-big">PROCHAINE<br>PILOUNETTE</div>
+        <div class="prochaine-script">Mai 2026 !</div>
+        <span class="mascot-big">🐣</span>
+        <div style="margin-top:12px; font-size:0.9rem; color:var(--coral-light);">🌸 🌷 🌸</div>
+      </div>
+    </div>
+    <div class="star-border bottom">
+      <span>✦ ★ + ✦ ★ + ✦ ★ +</span>
+      <span>+ ★ ✦ + ★ ✦ + ★ ✦</span>
+    </div>
+    <div class="page-num">9</div>
+  </div>
+
+</div>
+
+<div class="site-footer">
+  La Maison de Pilou — Pilounette N°9 — Mars 2026 &nbsp;|&nbsp; nadege@lamaisondepilou.fr
+</div>
+
+</body>
+</html>
